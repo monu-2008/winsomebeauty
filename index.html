@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Winsome Beauty Studio — Jaipur</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
 :root {
   --ink: #0a0608;
@@ -2114,8 +2116,6 @@ renderCatalogue(DEFAULT_CATALOGUE);
 </script>
 
 <!-- FIREBASE SDK — REAL-TIME LIVE UPDATES -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBib7SSko0rxHDaIzKVdRYr_3IheDa8lv8",
@@ -2399,6 +2399,9 @@ window.closeOfferPopup = function() {
   sessionStorage.setItem('winsome_popup_seen','1');
 };
 
+// 🚀 START — Firebase se data load karo
+loadSiteData();
+
 // ── BOOKING MODAL ────────────────────────────
 window.openBooking = function(service = '') {
   document.getElementById('bookingModal').classList.add('open');
@@ -2423,7 +2426,10 @@ window.closeBooking = function() {
 };
 
 // ── SUBMIT BOOKING ────────────────────────────
-document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+window.addEventListener('load', () => {
+  const bookingForm = document.getElementById('bookingForm');
+  if (!bookingForm) return;
+  bookingForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector('.book-submit');
   btn.textContent = 'Submitting...';
@@ -2454,7 +2460,8 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
     btn.disabled = false;
     alert('Booking submit mein error. Please call us directly.');
   }
-});
+  });
+}); // end window.onload
 </script>
 <!-- BOOKING MODAL -->
 <div class="book-modal" id="bookingModal">
